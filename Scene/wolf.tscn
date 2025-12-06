@@ -1,0 +1,108 @@
+[gd_scene load_steps=15 format=3 uid="uid://cha11eo1155ge"]
+
+[ext_resource type="Script" uid="uid://vbwfjef5gs6" path="res://Scene/wolf.gd" id="1_8tsp6"]
+[ext_resource type="Texture2D" uid="uid://bksd8mlt0ashc" path="res://Assets/wolfsheet1.png" id="1_vd1m1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8tsp6"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(320, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bc6aj"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(384, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pv8pu"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(448, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3lqo"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(512, 0, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0racf"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(576, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7goj"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(320, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rt8vm"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(384, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dokc6"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(448, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbn25"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(512, 128, 64, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_potxp"]
+atlas = ExtResource("1_vd1m1")
+region = Rect2(576, 128, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0racf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8tsp6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bc6aj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pv8pu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3lqo")
+}],
+"loop": false,
+"name": &"Dying",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0racf")
+}],
+"loop": false,
+"name": &"Jumping",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7goj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rt8vm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dokc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbn25")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_potxp")
+}],
+"loop": true,
+"name": &"Running",
+"speed": 13.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vjfdg"]
+size = Vector2(50, 26)
+
+[node name="Wolf" type="CharacterBody2D" groups=["wolf"]]
+position = Vector2(0, -16)
+script = ExtResource("1_8tsp6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_0racf")
+animation = &"Jumping"
+autoplay = "Running"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, 2)
+shape = SubResource("RectangleShape2D_vjfdg")
